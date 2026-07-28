@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="assets/Regent-Branding-Crown-Gold-2.svg" />
+<script src="./image-slot.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  html { scroll-behavior: smooth; background: #121110; }
+  body { margin: 0; background: #121110; color: #DAD7CD; font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  * { box-sizing: border-box; }
+  a { color: #DEA15E; text-decoration: none; }
+  a:hover { color: #EBC08C; }
+  ::selection { background: #DEA15E; color: #121110; }
+  :focus-visible { outline: 2px solid #DEA15E; outline-offset: 4px; }
+  input, textarea, select, button { font: inherit; color: inherit; }
+  select option { background: #1B1917; color: #DAD7CD; }
+  @keyframes grainShift {
+    0%   { transform: translate(0,0); }
+    12%  { transform: translate(-2%,-3%); }
+    25%  { transform: translate(3%,1%); }
+    37%  { transform: translate(-1%,4%); }
+    50%  { transform: translate(2%,-2%); }
+    62%  { transform: translate(-4%,1%); }
+    75%  { transform: translate(1%,3%); }
+    87%  { transform: translate(-2%,-1%); }
+    100% { transform: translate(0,0); }
+  }
+  @keyframes barUp { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+  @keyframes barDown { from { transform: translateY(0); } to { transform: translateY(101%); } }
+  @keyframes drawCrown { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+  @keyframes fillCrown { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+  @keyframes lineWipe { from { transform: translateY(110%); } to { transform: translateY(0); } }
+  @keyframes softIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes sweepOnce { from { transform: translateX(-60%) skewX(-12deg); } to { transform: translateX(160%) skewX(-12deg); } }
+  @keyframes sweepLoop { 0% { transform: translateX(-60%) skewX(-12deg); } 100% { transform: translateX(160%) skewX(-12deg); } }
+  @keyframes menuIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes cloudScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (max-width: 900px) {
+    [data-two] { grid-template-columns: 1fr !important; }
+    [data-masonry] { columns: 1 !important; }
+    [data-navlinks] { display: none !important; }
+    [data-burger] { display: flex !important; }
+    [data-editorial] { grid-template-columns: 1fr !important; }
+    [data-editorial] > * { grid-column: auto !important; margin-top: 0 !important; }
+    [data-sticky] { position: static !important; }
+    [data-pad] { padding-left: 24px !important; padding-right: 24px !important; }
+    [data-discrow] { font-size: 34px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    [data-cloudtrack] { flex-wrap: wrap; width: 100% !important; }
+    [data-logotile]:nth-child(n+12) { display: none !important; }
+    [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+    [data-line] { transform: none !important; }
+    [data-rule] { transform: scaleX(1) !important; }
+  }
+</style>
+</helmet>
+
+<div style="position: relative; min-height: 100vh; background: #121110; color: #DAD7CD;">
+
+  <svg width="0" height="0" style="position: absolute;" aria-hidden="true"><defs><clipPath id="lancet" clipPathUnits="objectBoundingBox"><path d="M0.5,0 C0.79,0.11 1,0.26 1,0.46 L1,1 L0,1 L0,0.46 C0,0.26 0.21,0.11 0.5,0 Z"></path></clipPath></defs></svg>
+
+  <header ref="{{ navRef }}" style="position: fixed; top: 0; left: 0; right: 0; z-index: 80; display: flex; align-items: center; justify-content: space-between; padding: 20px clamp(24px, 5vw, 72px); border-bottom: 1px solid rgba(222,161,94,0); transition: background 400ms ease, border-color 400ms ease, padding 400ms ease;">
+    <a href="#" onClick="{{ goHome }}" aria-label="Regent Media Group — home" style="display: flex; align-items: center; gap: 14px;">
+      <img src="assets/Regent-Logo-Footer-Horz.svg" alt="Regent Media Group" style="height: 30px; width: auto; display: block;" />
+    </a>
+    <nav data-navlinks="1" style="display: flex; align-items: center; gap: clamp(20px, 3vw, 44px);">
+      <a href="#" onClick="{{ goHome }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #DAD7CD; position: relative; padding-bottom: 6px;" style-hover="color: #DEA15E;">Home<sc-if value="{{ isHome }}"><span style="position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: #DEA15E; box-shadow: 0 0 12px rgba(222,161,94,0.6);"></span></sc-if></a>
+      <a href="#" onClick="{{ goAbout }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #DAD7CD; position: relative; padding-bottom: 6px;" style-hover="color: #DEA15E;">About<sc-if value="{{ isAbout }}"><span style="position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: #DEA15E; box-shadow: 0 0 12px rgba(222,161,94,0.6);"></span></sc-if></a>
+      <a href="#" onClick="{{ goServices }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #DAD7CD; position: relative; padding-bottom: 6px;" style-hover="color: #DEA15E;">Services<sc-if value="{{ isServices }}"><span style="position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: #DEA15E; box-shadow: 0 0 12px rgba(222,161,94,0.6);"></span></sc-if></a>
+      <a href="#" onClick="{{ goContact }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #DAD7CD; position: relative; padding-bottom: 6px;" style-hover="color: #DEA15E;">Contact<sc-if value="{{ isContact }}"><span style="position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: #DEA15E; box-shadow: 0 0 12px rgba(222,161,94,0.6);"></span></sc-if></a>
+    </nav>
+    <button data-burger="1" onClick="{{ toggleNav }}" aria-label="Open menu" style="display: none; flex-direction: column; gap: 6px; background: none; border: 0; padding: 8px; cursor: pointer;">
+      <span style="display: block; width: 26px; height: 1px; background: #DAD7CD;"></span>
+      <span style="display: block; width: 26px; height: 1px; background: #DAD7CD;"></span>
+    </button>
+  </header>
+
+  <sc-if value="{{ navOpen }}">
+    <div style="position: fixed; inset: 0; z-index: 95; background: #121110; display: flex; flex-direction: column; justify-content: center; padding: 0 32px;">
+      <button onClick="{{ toggleNav }}" aria-label="Close menu" style="position: absolute; top: 24px; right: 24px; background: none; border: 0; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; cursor: pointer;">CLOSE</button>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <a href="#" onClick="{{ goHome }}" style="font-family: var(--display, 'EB Garamond'), serif; font-size: 46px; color: #DAD7CD; padding: 10px 0; animation: menuIn 500ms cubic-bezier(0.16,1,0.3,1) 60ms both;">Home</a>
+        <a href="#" onClick="{{ goAbout }}" style="font-family: var(--display, 'EB Garamond'), serif; font-size: 46px; color: #DAD7CD; padding: 10px 0; animation: menuIn 500ms cubic-bezier(0.16,1,0.3,1) 140ms both;">About</a>
+        <a href="#" onClick="{{ goServices }}" style="font-family: var(--display, 'EB Garamond'), serif; font-size: 46px; color: #DAD7CD; padding: 10px 0; animation: menuIn 500ms cubic-bezier(0.16,1,0.3,1) 220ms both;">Services</a>
+        <a href="#" onClick="{{ goContact }}" style="font-family: var(--display, 'EB Garamond'), serif; font-size: 46px; color: #DAD7CD; padding: 10px 0; animation: menuIn 500ms cubic-bezier(0.16,1,0.3,1) 300ms both;">Contact</a>
+      </div>
+      <div style="margin-top: 48px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; animation: menuIn 500ms cubic-bezier(0.16,1,0.3,1) 380ms both;">EST. 2014 · JACKSONVILLE, FLORIDA</div>
+    </div>
+  </sc-if>
+
+  <main ref="{{ mainRef }}">
+    <div ref="{{ previewRef }}" aria-hidden="true" style="position: fixed; width: 280px; height: 280px; padding: 34px; background: #1B1917; border: 1px solid rgba(222,161,94,0.3); pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(0.94); transition: opacity 340ms ease, transform 340ms cubic-bezier(0.16,1,0.3,1); z-index: 70;"><img ref="{{ previewImgRef }}" alt="" src="assets/work/jesus-thirsts-keyart.png" style="width: 100%; height: 100%; object-fit: contain; filter: invert(1) grayscale(1) contrast(1.1);" /></div>
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <section data-screen-label="Home — Hero" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 140px clamp(24px, 6vw, 96px) 100px; overflow: hidden;">
+          <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none;">
+            <div data-ambient="1" style="position: absolute; top: 0; left: -40%; width: 55%; height: 100%; background: linear-gradient(100deg, rgba(222,161,94,0) 0%, rgba(222,161,94,0.11) 45%, rgba(235,192,140,0.05) 60%, rgba(222,161,94,0) 100%); filter: blur(24px); animation: sweepOnce 2600ms cubic-bezier(0.4,0,0.2,1) 700ms 1 both, sweepLoop 26s linear 3400ms infinite;"></div>
+          </div>
+          <div ref="{{ barTopRef }}" style="position: absolute; top: 0; left: 0; right: 0; height: 50%; background: #0B0A09; z-index: 6; animation: barUp 1000ms cubic-bezier(0.76,0,0.24,1) 260ms both;"></div>
+          <div ref="{{ barBotRef }}" style="position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background: #0B0A09; z-index: 6; animation: barDown 1000ms cubic-bezier(0.76,0,0.24,1) 260ms both;"></div>
+
+          <svg viewBox="0 0 116.51 84.74" style="width: 72px; height: auto; margin-bottom: 40px; overflow: visible; filter: drop-shadow(0 0 26px rgba(222,161,94,0.28));" aria-hidden="true">
+            <path d="M101.62,17.16v13.39l0-0.01c-1.62-0.04-21.56-0.46-35.91-15.58V0h-14.9v14.96C36.46,30.08,16.51,30.5,14.9,30.54V17.16H0v67.58h116.51V17.16H101.62z M14.9,47.28c0.14,0,0.28,0,0.43,0c6.27,0,21.72-1.02,35.48-10.07v31.21H14.9V47.28z M101.62,68.42H65.71V37.21c13.76,9.05,29.21,10.07,35.48,10.07c0.15,0,0.29,0,0.43,0V68.42z" fill="#DEA15E" stroke="#DEA15E" stroke-width="0.8" stroke-dasharray="900" style="animation: drawCrown 1400ms cubic-bezier(0.16,1,0.3,1) 900ms both, fillCrown 900ms ease 1900ms both;"></path>
+          </svg>
+
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #8C877D; text-transform: uppercase; margin-bottom: 34px; animation: softIn 800ms cubic-bezier(0.16,1,0.3,1) 1500ms both;">Web &amp; Graphic Design for the Catholic Church</div>
+
+          <h1 style="margin: 0; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(46px, 8.4vw, 118px); line-height: 0.98; letter-spacing: -0.01em; color: #DAD7CD;">
+            <span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em;"><span style="display: block; animation: lineWipe 1000ms cubic-bezier(0.16,1,0.3,1) 1900ms both;" data-comment-anchor="a3c3e8e8e2-span">Design With</span></span>
+            <span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em;"><span style="display: block; font-style: italic; color: #DEA15E; text-shadow: 0 0 32px rgba(222,161,94,0.22); animation: lineWipe 1000ms cubic-bezier(0.16,1,0.3,1) 2020ms both;" data-comment-anchor="03dfe47ca7-span">A Royal Touch</span></span>
+          </h1>
+
+          <p style="max-width: 44ch; margin: 34px 0 0; font-size: clamp(15px, 1.15vw, 16.5px); line-height: 1.75; text-wrap: balance; color: rgba(218,215,205,0.85); animation: softIn 900ms cubic-bezier(0.16,1,0.3,1) 2300ms both;" data-comment-anchor="39fc1f3193-p">We help build timeless brand identities and serve as your mission partner in digital or print.</p>
+
+          <a href="#" onClick="{{ goContact }}" style="margin-top: 46px; display: inline-flex; align-items: center; gap: 14px; padding: 16px 34px; border: 1px solid #DEA15E; color: #DEA15E; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; transition: background 400ms ease, color 400ms ease; animation: softIn 900ms cubic-bezier(0.16,1,0.3,1) 2420ms both;" style-hover="background: #DEA15E; color: #121110;">Start a Project</a>
+
+          <div style="position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.24em; color: #56524B; animation: softIn 900ms ease 2800ms both;">SCROLL</div>
+        </section>
+
+        <section data-screen-label="Home — Positioning" style="padding: clamp(90px, 12vw, 170px) clamp(24px, 6vw, 96px); display: flex; justify-content: center;" data-pad="1">
+          <p data-reveal="up" style="max-width: 900px; margin: 0; text-align: center; font-family: var(--display, 'EB Garamond'), serif; font-size: clamp(24px, 3.1vw, 42px); line-height: 1.42; color: #DAD7CD; opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1); text-wrap: pretty;"><span style="float: left; font-size: 3.4em; line-height: 0.78; padding: 0.06em 0 0 0; margin-right: 0.02em; color: #DEA15E; text-shadow: 0 0 30px rgba(222,161,94,0.2);">W</span>e don't design for what's trending today. We design for what still matters 20 years from now. Every pixel, every margin, every typeface has a purpose: to create work that lasts.</p>
+        </section>
+
+        <div data-reveal="rule" style="display: flex; align-items: center; gap: 22px; padding: 0 clamp(24px, 6vw, 96px);" data-pad="1">
+          <span data-rule="1" style="flex: 1; height: 1px; background: linear-gradient(90deg, rgba(222,161,94,0.1), #DEA15E); transform: scaleX(0); transform-origin: left; transition: transform 1100ms cubic-bezier(0.16,1,0.3,1);"></span>
+          <svg viewBox="0 0 116.51 84.74" style="width: 20px; height: auto; flex: none; opacity: 0.85;" aria-hidden="true"><path d="M101.62,17.16v13.39l0-0.01c-1.62-0.04-21.56-0.46-35.91-15.58V0h-14.9v14.96C36.46,30.08,16.51,30.5,14.9,30.54V17.16H0v67.58h116.51V17.16H101.62z M14.9,47.28c0.14,0,0.28,0,0.43,0c6.27,0,21.72-1.02,35.48-10.07v31.21H14.9V47.28z M101.62,68.42H65.71V37.21c13.76,9.05,29.21,10.07,35.48,10.07c0.15,0,0.29,0,0.43,0V68.42z" fill="#DEA15E"></path></svg>
+          <span data-rule="1" style="flex: 1; height: 1px; background: linear-gradient(270deg, rgba(222,161,94,0.1), #DEA15E); transform: scaleX(0); transform-origin: right; transition: transform 1100ms cubic-bezier(0.16,1,0.3,1);"></span>
+        </div>
+
+        <section data-screen-label="Home — Disciplines" style="padding: clamp(80px, 10vw, 140px) clamp(24px, 6vw, 96px);" data-pad="1" data-comment-anchor="1115ad3bd4-section">
+          <div data-reveal="up" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; margin-bottom: 44px; opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">I — DISCIPLINES</div>
+          <div ref="{{ discRef }}" style="display: flex; flex-direction: column; border-top: 1px solid rgba(222,161,94,0.22);">
+            <sc-for list="{{ disciplines }}" as="d" hint-placeholder-count="6">
+              <a href="#" onClick="{{ d.onClick }}" data-fliprow="1" data-reveal="up" data-discrow="1" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(16px, 2.1vw, 26px) 0; border-bottom: 1px solid rgba(222,161,94,0.22); font-family: var(--display, 'EB Garamond'), serif; font-size: clamp(30px, 5.4vw, 64px); line-height: 1; color: #DAD7CD; opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">
+                <span data-flip="{{ d.name }}"></span>
+                <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; flex: none;">{{ d.num }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </section>
+
+        <section data-screen-label="Home — Selected Work" style="padding: clamp(60px, 8vw, 110px) clamp(24px, 6vw, 96px) clamp(80px, 10vw, 140px);" data-pad="1">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 60px;">
+            <div data-reveal="up" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">II — CLIENTS</div>
+            
+          </div>
+          <div style="position: relative;">
+            <div ref="{{ cloudRef }}" style="display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 1.6vw, 22px); border-top: 1px solid rgba(222,161,94,0.22); border-bottom: 1px solid rgba(222,161,94,0.22); padding: clamp(36px, 5vw, 60px) 0;">
+              <sc-for list="{{ logoTiles }}" as="c" hint-placeholder-count="10">
+                <div data-logotile="1" data-logoextra="{{ c.extra }}" data-logoreveal="1" style="flex: none; width: clamp(150px, 15vw, 190px); height: 116px; display: flex; align-items: center; justify-content: center; position: relative; background: transparent;">
+                  <image-slot id="{{ c.slotId }}" src="{{ c.img }}" shape="rect" fit="contain" placeholder="{{ c.placeholder }}" style="width: 84%; height: 68%; position: relative; z-index: 1;"></image-slot>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+
+        <section data-screen-label="Home — Two Worlds" style="padding: clamp(60px, 8vw, 110px) clamp(24px, 6vw, 96px);" data-pad="1">
+          <div data-reveal="up" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; margin-bottom: 48px; opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">III — TWO WORLDS</div>
+          <div data-two="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 72px);">
+            <div data-reveal="img" style="opacity: 0; transform: translateY(24px); filter: brightness(0.4) contrast(1.2); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1), filter 900ms ease;">
+              <div data-arch="1" style="position: relative; clip-path: url(#lancet); background: linear-gradient(180deg, #24211E, #161513); aspect-ratio: 3 / 4.4; overflow: hidden;"><image-slot id="two-worlds-film" shape="rect" fit="cover" placeholder="Drop a motion-picture image" style="filter: grayscale(1); transition: filter 600ms ease;"></image-slot><div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(11,10,9,0.15) 0%, rgba(11,10,9,0.55) 78%, rgba(11,10,9,0.8) 100%);"></div></div>
+              <h3 style="font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(26px, 3vw, 40px); margin: 28px 0 10px;">Motion Picture</h3>
+              <p style="margin: 0; max-width: 40ch; font-size: 16px; line-height: 1.7; color: rgba(218,215,205,0.8);">Key art, title treatments, festival collateral and campaign sites for independent film. Built for the poster wall and the phone screen alike.</p>
+            </div>
+            <div data-reveal="img" style="opacity: 0; transform: translateY(24px); filter: brightness(0.4) contrast(1.2); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1), filter 900ms ease;">
+              <div data-arch="1" style="position: relative; clip-path: url(#lancet); background: linear-gradient(180deg, #24211E, #161513); aspect-ratio: 3 / 4.4; overflow: hidden;"><image-slot id="two-worlds-church" shape="rect" fit="cover" placeholder="Drop a church image" style="filter: grayscale(1); transition: filter 600ms ease;"></image-slot><div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(11,10,9,0.15) 0%, rgba(11,10,9,0.55) 78%, rgba(11,10,9,0.8) 100%);"></div></div>
+              <h3 style="font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(26px, 3vw, 40px); margin: 28px 0 10px;">The Church</h3>
+              <p style="margin: 0; max-width: 40ch; font-size: 16px; line-height: 1.7; color: rgba(218,215,205,0.8);">Parish and shrine identities, bulletins, capital campaign materials and websites — designed with reverence for a tradition older than any brand.</p>
+            </div>
+          </div>
+        </section>
+
+        <section data-screen-label="Home — Closing CTA" style="position: relative; overflow: hidden; margin-top: clamp(80px, 10vw, 140px); padding: clamp(100px, 14vw, 190px) clamp(24px, 6vw, 96px); text-align: center; background: #0E0D0C;" data-pad="1">
+          <svg viewBox="0 0 116.51 84.74" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(760px, 120%); opacity: 0.045;" aria-hidden="true"><path d="M101.62,17.16v13.39l0-0.01c-1.62-0.04-21.56-0.46-35.91-15.58V0h-14.9v14.96C36.46,30.08,16.51,30.5,14.9,30.54V17.16H0v67.58h116.51V17.16H101.62z M14.9,47.28c0.14,0,0.28,0,0.43,0c6.27,0,21.72-1.02,35.48-10.07v31.21H14.9V47.28z M101.62,68.42H65.71V37.21c13.76,9.05,29.21,10.07,35.48,10.07c0.15,0,0.29,0,0.43,0V68.42z" fill="#DEA15E"></path></svg>
+          <h2 data-reveal="up" style="position: relative; margin: 0 auto; max-width: 16ch; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(34px, 6vw, 76px); line-height: 1.06; opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">Let us give your work <span style="font-style: italic; color: #DEA15E;">its royal touch.</span></h2>
+          <a href="#" onClick="{{ goContact }}" style="position: relative; margin-top: 44px; display: inline-flex; padding: 16px 34px; border: 1px solid #DEA15E; color: #DEA15E; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; transition: background 400ms ease, color 400ms ease;" style-hover="background: #DEA15E; color: #121110;">Start a Project</a>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isServices }}">
+      <div>
+        <section data-screen-label="Services — Hero" style="padding: clamp(150px, 20vh, 240px) clamp(24px, 6vw, 96px) clamp(50px, 7vw, 90px);" data-pad="1">
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #8C877D; margin-bottom: 26px;">SERVICES</div>
+          <h1 style="margin: 0; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(44px, 8vw, 104px); line-height: 1.0;">
+            <span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em;"><span data-line="1" style="display: block; transform: translateY(110%); transition: transform 900ms cubic-bezier(0.16,1,0.3,1);">What we make,</span></span>
+            <span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em;"><span data-line="1" style="display: block; font-style: italic; color: #DEA15E; transform: translateY(110%); transition: transform 900ms cubic-bezier(0.16,1,0.3,1);">and how we make it.</span></span>
+          </h1>
+          <p data-reveal="up" style="max-width: 56ch; margin: 34px 0 0; font-size: 17px; line-height: 1.7; color: rgba(218,215,205,0.85); opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);" data-comment-anchor="b4884ed94e-p">Four disciplines, one standard. We quote the project, never the hour.</p>
+        </section>
+
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="4">
+          <section id="{{ s.anchorId }}" style="padding: clamp(40px, 6vw, 80px) clamp(24px, 6vw, 96px); border-top: 1px solid rgba(222,161,94,0.18); scroll-margin-top: 110px;" data-pad="1">
+            <div data-two="1" style="display: grid; grid-template-columns: 340px 1fr; gap: clamp(28px, 5vw, 80px); align-items: start;">
+              <div data-sticky="1" style="position: sticky; top: 120px;">
+                <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #DEA15E;">{{ s.num }}</div>
+                <h2 style="margin: 14px 0 0; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.04;">{{ s.title }}</h2>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 42px;">
+                <sc-for list="{{ s.items }}" as="it" hint-placeholder-count="3">
+                  <div data-reveal="up" style="display: grid; gap: 12px; padding-bottom: 34px; border-bottom: 1px solid rgba(140,135,125,0.18); opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">
+                    <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8C877D;">{{ it.label }}</div>
+                    <h3 style="margin: 0; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 34px);">{{ it.name }}</h3>
+                    <p style="margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.7; color: rgba(218,215,205,0.82);">{{ it.desc }}</p>
+                    <ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px;">
+                      <sc-for list="{{ it.deliverables }}" as="dv" hint-placeholder-count="3">
+                        <li style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #8C877D; display: flex; align-items: center; gap: 9px;"><span style="width: 12px; height: 1px; background: #DEA15E; display: inline-block;"></span>{{ dv }}</li>
+                      </sc-for>
+                    </ul>
+                  </div>
+                </sc-for>
+                <a href="#" onClick="{{ goContact }}" style="align-self: start; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #DEA15E; border-bottom: 1px solid rgba(222,161,94,0.35); padding-bottom: 5px;" style-hover="border-color: #EBC08C;">Request a quote →</a>
+              </div>
+            </div>
+          </section>
+        </sc-for>
+
+        <section data-screen-label="Services — Process" style="padding: clamp(80px, 10vw, 150px) clamp(24px, 6vw, 96px); border-top: 1px solid rgba(222,161,94,0.18); background: #0E0D0C;" data-pad="1">
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #8C877D; margin-bottom: 56px;">THE PROCESS</div>
+          <div data-two="1" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 3vw, 48px);">
+            <sc-for list="{{ process }}" as="p" hint-placeholder-count="4">
+              <div data-reveal="up" style="padding-top: 26px; border-top: 1px solid rgba(222,161,94,0.3); opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">
+                <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #DEA15E; margin-bottom: 18px;">{{ p.num }}</div>
+                <h3 style="margin: 0 0 12px; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: 28px;">{{ p.title }}</h3>
+                <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(218,215,205,0.78);">{{ p.desc }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isAbout }}">
+      <div>
+        <section data-screen-label="About — Hero" style="padding: clamp(150px, 20vh, 240px) clamp(24px, 6vw, 96px) clamp(50px, 7vw, 90px);" data-pad="1">
+          <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #8C877D; margin-bottom: 26px;">ABOUT</div>
+          <h1 style="margin: 0; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(44px, 8vw, 96px); line-height: 1.02;">
+            <span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em;"><span data-line="1" style="display: block; transform: translateY(110%); transition: transform 900ms cubic-bezier(0.16,1,0.3,1);">A studio built on <span style="font-style: italic; color: #DEA15E;">faith, film</span> and craft.</span></span>
+          </h1>
+        </section>
+
+        <section style="padding: 0 clamp(24px, 6vw, 96px) clamp(70px, 9vw, 120px);" data-pad="1">
+          <div data-two="1" style="display: grid; grid-template-columns: 300px 1fr; gap: clamp(36px, 5vw, 76px); align-items: start;">
+            <div data-sticky="1" style="position: sticky; top: 120px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;">
+              <image-slot id="founder-headshot" src="assets/founder-headshot.png" shape="circle" fit="cover" placeholder="Founder headshot" style="width: 220px; height: 220px; border: 1px solid rgba(222,161,94,0.3); border-radius: 50%;" data-comment-anchor="4a66324c52-image-slot"></image-slot>
+              <div>
+                <div style="font-family: var(--display, 'EB Garamond'), serif; font-size: 24px; color: #DAD7CD;" data-comment-anchor="d68d434f12-div">Brandon Duncan</div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #DEA15E; margin-top: 6px;">PRESIDENT · OWNER · CREATIVE DIRECTOR</div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: #56524B; margin-top: 14px;">EST. 2014 · JACKSONVILLE, FL</div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 28px; max-width: 68ch;">
+              <p data-reveal="up" style="margin: 0; font-family: var(--display, 'EB Garamond'), serif; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.5; color: #DAD7CD; opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">Regent Media Group was born from three loves — web and graphic design, my Catholic faith, and motion picture film — and I've spent every year since 2014 finding where the three overlap.</p>
+              <p data-reveal="up" style="margin: 0; font-size: 17px; line-height: 1.75; color: rgba(218,215,205,0.85); opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">While our larger projects tend to orbit film — key art, title treatments, campaign sites — I've always loved the smaller and medium-sized work just as much: parishes, schools and Catholic organizations building something that needs to last. The early years were a grind, plain and simple. But over time I've been fortunate to connect with partners and clients who believed in the work, and together we've built Regent Media Group into what it is today.</p>
+              <p data-reveal="up" style="margin: 0; font-size: 17px; line-height: 1.75; color: rgba(218,215,205,0.85); opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);" data-comment-anchor="1b60f68712-p">I'm genuinely humbled by the range of projects that come my way, and it's a real blessing to put my talents in service of the Kingdom, one project at a time.</p>
+              <p data-reveal="up" style="margin: 0; font-size: 17px; line-height: 1.75; color: rgba(218,215,205,0.85); opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">The name itself carries the meaning: a regent governs in the sovereign's absence, holding the realm faithfully until the king returns. That's the posture behind the name Regent Media Group — rendering my skills in service of the King until he returns in glory.</p>
+            </div>
+          </div>
+        </section>
+
+        <div data-reveal="rule" style="display: flex; align-items: center; gap: 22px; padding: 0 clamp(24px, 6vw, 96px);" data-pad="1">
+          <span data-rule="1" style="flex: 1; height: 1px; background: linear-gradient(90deg, rgba(222,161,94,0.1), #DEA15E); transform: scaleX(0); transform-origin: left; transition: transform 1100ms cubic-bezier(0.16,1,0.3,1);"></span>
+          <svg viewBox="0 0 116.51 84.74" style="width: 20px; height: auto; flex: none; opacity: 0.85;" aria-hidden="true"><path d="M101.62,17.16v13.39l0-0.01c-1.62-0.04-21.56-0.46-35.91-15.58V0h-14.9v14.96C36.46,30.08,16.51,30.5,14.9,30.54V17.16H0v67.58h116.51V17.16H101.62z M14.9,47.28c0.14,0,0.28,0,0.43,0c6.27,0,21.72-1.02,35.48-10.07v31.21H14.9V47.28z M101.62,68.42H65.71V37.21c13.76,9.05,29.21,10.07,35.48,10.07c0.15,0,0.29,0,0.43,0V68.42z" fill="#DEA15E"></path></svg>
+          <span data-rule="1" style="flex: 1; height: 1px; background: linear-gradient(270deg, rgba(222,161,94,0.1), #DEA15E); transform: scaleX(0); transform-origin: right; transition: transform 1100ms cubic-bezier(0.16,1,0.3,1);"></span>
+        </div>
+
+        <section style="padding: clamp(70px, 9vw, 120px) clamp(24px, 6vw, 96px);" data-pad="1">
+          <div data-two="1" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px);">
+            <div data-reveal="up" style="padding-top: 26px; border-top: 1px solid rgba(222,161,94,0.3); opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">
+              <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #DEA15E; margin-bottom: 18px;">I</div>
+              <h3 style="margin: 0 0 12px; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: 28px;">Faith</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(218,215,205,0.78);">Every parish, school and shrine we serve is treated with the same reverence the work itself is asking for.</p>
+            </div>
+            <div data-reveal="up" style="padding-top: 26px; border-top: 1px solid rgba(222,161,94,0.3); opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">
+              <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #DEA15E; margin-bottom: 18px;">II</div>
+              <h3 style="margin: 0 0 12px; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: 28px;">Film</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(218,215,205,0.78);">A lifelong love of motion pictures shapes how we think about key art, pacing and the moment an audience leans in.</p>
+            </div>
+            <div data-reveal="up" style="padding-top: 26px; border-top: 1px solid rgba(222,161,94,0.3); opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">
+              <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #DEA15E; margin-bottom: 18px;">III</div>
+              <h3 style="margin: 0 0 12px; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: 28px;">Craft</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.7; color: rgba(218,215,205,0.78);">Twelve years of grinding, learning and refining — a standard we hold on every project, large or small.</p>
+            </div>
+          </div>
+        </section>
+
+        <section style="position: relative; overflow: hidden; padding: clamp(90px, 12vw, 160px) clamp(24px, 6vw, 96px); text-align: center; background: #0E0D0C;" data-pad="1">
+          <h2 data-reveal="up" style="position: relative; margin: 0 auto; max-width: 18ch; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(30px, 5vw, 58px); line-height: 1.1; opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);">Let's talk about <span style="font-style: italic; color: #DEA15E;">your project.</span></h2>
+          <a href="#" onClick="{{ goContact }}" style="position: relative; margin-top: 40px; display: inline-flex; padding: 16px 34px; border: 1px solid #DEA15E; color: #DEA15E; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; transition: background 400ms ease, color 400ms ease;" style-hover="background: #DEA15E; color: #121110;">Start a Project</a>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isContact }}">
+      <div>
+        <section data-screen-label="Contact" style="padding: clamp(150px, 20vh, 240px) clamp(24px, 6vw, 96px) clamp(80px, 10vw, 150px);" data-pad="1">
+          <div data-two="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 7vw, 120px); align-items: start;">
+            <div data-sticky="1" style="position: sticky; top: 130px;">
+              <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #8C877D; margin-bottom: 26px;">CONTACT</div>
+              <h1 style="margin: 0; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.04;">
+                <span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em;"><span data-line="1" style="display: block; transform: translateY(110%); transition: transform 900ms cubic-bezier(0.16,1,0.3,1);">Tell us what</span></span>
+                <span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em;"><span data-line="1" style="display: block; font-style: italic; color: #DEA15E; transform: translateY(110%); transition: transform 900ms cubic-bezier(0.16,1,0.3,1);" data-comment-anchor="de47649d45-span">you are building.</span></span>
+              </h1>
+              <p style="max-width: 42ch; margin: 30px 0 46px; font-size: 17px; line-height: 1.7; color: rgba(218,215,205,0.85);">For filmmakers, Catholic organizations, and the occasional good business. Send us your project brief and we'll be sure to reply within 1–2 business days.</p>
+              <div style="display: flex; flex-direction: column; gap: 18px; padding-top: 30px; border-top: 1px solid rgba(222,161,94,0.22);">
+                <a href="mailto:hello@regentmediagroup.com" style="font-family: var(--display, 'EB Garamond'), serif; font-size: clamp(20px, 2.2vw, 28px); color: #DAD7CD;" style-hover="color: #DEA15E;">hello@regentmediagroup.com</a>
+                
+                </div>
+            </div>
+
+            <div>
+              <sc-if value="{{ sent }}">
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 460px; animation: softIn 800ms cubic-bezier(0.16,1,0.3,1) both;">
+                  <svg viewBox="0 0 116.51 84.74" style="width: 64px; margin-bottom: 32px; filter: drop-shadow(0 0 26px rgba(222,161,94,0.3));" aria-hidden="true"><path d="M101.62,17.16v13.39l0-0.01c-1.62-0.04-21.56-0.46-35.91-15.58V0h-14.9v14.96C36.46,30.08,16.51,30.5,14.9,30.54V17.16H0v67.58h116.51V17.16H101.62z M14.9,47.28c0.14,0,0.28,0,0.43,0c6.27,0,21.72-1.02,35.48-10.07v31.21H14.9V47.28z M101.62,68.42H65.71V37.21c13.76,9.05,29.21,10.07,35.48,10.07c0.15,0,0.29,0,0.43,0V68.42z" fill="#DEA15E"></path></svg>
+                  <p style="margin: 0; font-family: var(--display, 'EB Garamond'), serif; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.35; max-width: 22ch;">Thank you. Your inquiry is received — we will write back shortly.</p>
+                  <button onClick="{{ resetForm }}" style="margin-top: 36px; background: none; border: 0; cursor: pointer; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; border-bottom: 1px solid rgba(140,135,125,0.4); padding-bottom: 4px;" style-hover="color: #DEA15E;">SEND ANOTHER</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+                <form onSubmit="{{ submit }}" style="display: flex; flex-direction: column; gap: 38px;">
+                  <label style="display: grid; gap: 10px;">
+                    <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8C877D;">NAME</span>
+                    <input type="text" required="true" style="background: none; border: 0; border-bottom: 1px solid #8C877D; padding: 8px 0; font-size: 17px; color: #DAD7CD; outline: none; transition: border-color 300ms ease, box-shadow 300ms ease;" style-focus="border-bottom: 2px solid #DEA15E; box-shadow: 0 2px 18px -12px rgba(222,161,94,0.9);" />
+                  </label>
+                  <label style="display: grid; gap: 10px;">
+                    <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8C877D;">EMAIL</span>
+                    <input type="email" required="true" style="background: none; border: 0; border-bottom: 1px solid #8C877D; padding: 8px 0; font-size: 17px; color: #DAD7CD; outline: none; transition: border-color 300ms ease, box-shadow 300ms ease;" style-focus="border-bottom: 2px solid #DEA15E; box-shadow: 0 2px 18px -12px rgba(222,161,94,0.9);" />
+                  </label>
+                  <label style="display: grid; gap: 10px;">
+                    <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8C877D;">ORGANIZATION <span style="color: #56524B;">(OPTIONAL)</span></span>
+                    <input type="text" style="background: none; border: 0; border-bottom: 1px solid #8C877D; padding: 8px 0; font-size: 17px; color: #DAD7CD; outline: none; transition: border-color 300ms ease, box-shadow 300ms ease;" style-focus="border-bottom: 2px solid #DEA15E; box-shadow: 0 2px 18px -12px rgba(222,161,94,0.9);" />
+                  </label>
+
+                  <fieldset style="border: 0; padding: 0; margin: 0; display: grid; gap: 16px;">
+                    <legend style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8C877D; padding: 0 0 14px;" data-comment-anchor="8db4c3502d-legend">PROJECT TYPE</legend>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="8">
+                        <button type="button" onClick="{{ c.onClick }}" data-chip="1" data-on="{{ c.on }}" style="cursor: pointer; padding: 9px 18px; border-radius: 999px; border: 1px solid #DEA15E; background: none; color: #DEA15E; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; transition: background 300ms ease, color 300ms ease;">{{ c.label }}</button>
+                      </sc-for>
+                    </div>
+                  </fieldset>
+
+                  <label style="display: grid; gap: 10px;">
+                    <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8C877D;">BUDGET RANGE</span>
+                    <select style="background: none; border: 0; border-bottom: 1px solid #8C877D; padding: 8px 0; font-size: 17px; color: #DAD7CD; outline: none; appearance: none; transition: border-color 300ms ease;" style-focus="border-bottom: 2px solid #DEA15E;">
+                      <option>Select a range</option>
+                      <option>$2,500 - $5,000</option>
+                      <option>$5,000 - $7,500</option>
+                      <option>$7,500 - $10,000</option>
+                      <option>$10,000 - $15,000</option>
+                      <option>$20,000 - $25,000</option>
+                      <option>$25,000+</option>
+                      <option>Not sure yet</option>
+                    </select>
+                  </label>
+                  <label style="display: grid; gap: 10px;">
+                    <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8C877D;">TIMELINE</span>
+                    <select style="background: none; border: 0; border-bottom: 1px solid #8C877D; padding: 8px 0; font-size: 17px; color: #DAD7CD; outline: none; appearance: none; transition: border-color 300ms ease;" style-focus="border-bottom: 2px solid #DEA15E;">
+                      <option>ASAP</option>
+                      <option>1–3 months</option>
+                      <option>3–6 months</option>
+                      <option>6–9 months</option>
+                      <option>Flexible</option>
+                    </select>
+                  </label>
+                  <label style="display: grid; gap: 10px;">
+                    <span style="display: flex; justify-content: space-between; gap: 12px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8C877D;">PROJECT DETAILS<span style="color: #56524B;">600 CHAR MAX</span></span>
+                    <textarea rows="4" maxlength="600" style="background: none; border: 0; border-bottom: 1px solid #8C877D; padding: 8px 0; font-size: 17px; line-height: 1.6; color: #DAD7CD; outline: none; resize: vertical; transition: border-color 300ms ease;" style-focus="border-bottom: 2px solid #DEA15E;"></textarea>
+                  </label>
+
+                  <button type="submit" data-submit="1" style="align-self: start; margin-top: 6px; position: relative; overflow: hidden; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; padding: 17px 38px; background: none; border: 1px solid #DEA15E; color: #DEA15E; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; transition: background 400ms ease, color 400ms ease;" style-hover="background: #DEA15E; color: #121110;">
+                    <svg viewBox="0 0 116.51 84.74" data-subcrown="1" style="width: 0; height: 14px; overflow: visible; opacity: 0; transition: width 400ms cubic-bezier(0.16,1,0.3,1), opacity 400ms ease;" aria-hidden="true"><path d="M101.62,17.16v13.39l0-0.01c-1.62-0.04-21.56-0.46-35.91-15.58V0h-14.9v14.96C36.46,30.08,16.51,30.5,14.9,30.54V17.16H0v67.58h116.51V17.16H101.62z M14.9,47.28c0.14,0,0.28,0,0.43,0c6.27,0,21.72-1.02,35.48-10.07v31.21H14.9V47.28z M101.62,68.42H65.71V37.21c13.76,9.05,29.21,10.07,35.48,10.07c0.15,0,0.29,0,0.43,0V68.42z" fill="currentColor"></path></svg>
+                    Send Inquiry
+                  </button>
+                </form>
+              </sc-if>
+            </div>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStyle }}">
+      <div>
+        <section data-screen-label="Style Tile" style="padding: clamp(150px, 20vh, 240px) clamp(24px, 6vw, 96px) clamp(80px, 10vw, 140px); display: flex; flex-direction: column; gap: 90px;" data-pad="1">
+          <div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #8C877D; margin-bottom: 22px;">APPENDIX — STYLE TILE</div>
+            <h1 style="margin: 0; font-family: var(--display, 'EB Garamond'), serif; font-weight: 400; font-size: clamp(40px, 6vw, 78px); line-height: 1.02;">The system, <span style="font-style: italic; color: #DEA15E;">unassembled</span></h1>
+          </div>
+
+          <div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; margin-bottom: 24px;">I — PALETTE</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2px; border: 1px solid rgba(222,161,94,0.18);">
+              <sc-for list="{{ palette }}" as="p" hint-placeholder-count="8">
+                <div style="padding: 20px; min-height: 168px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; background: #1B1917;">
+                  <div data-swatch="1" data-hex="{{ p.hex }}" style="height: 62px; margin-bottom: 12px; border: 1px solid rgba(218,215,205,0.12);"></div>
+                  <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #DEA15E;">{{ p.token }}</div>
+                  <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.14em; color: #8C877D;">{{ p.hex }}</div>
+                  <div style="font-size: 12px; color: rgba(218,215,205,0.6);">{{ p.use }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; margin-bottom: 28px;">II — TYPE SCALE</div>
+            <div style="display: flex; flex-direction: column; gap: 26px; border-top: 1px solid rgba(222,161,94,0.18); padding-top: 30px;">
+              <div style="font-family: var(--display, 'EB Garamond'), serif; font-size: 92px; line-height: 1;">Display 92 / Display Serif</div>
+              <div style="font-family: var(--display, 'EB Garamond'), serif; font-size: 56px; line-height: 1.05;">Headline 56 / Display Serif</div>
+              <div style="font-family: var(--display, 'EB Garamond'), serif; font-style: italic; font-size: 34px; color: #DEA15E;">Accent italic 34 / gold</div>
+              <div style="font-size: 17px; line-height: 1.7; max-width: 62ch; color: rgba(218,215,205,0.85);">Body 17 / Instrument Sans — line-height 1.7, bone at 85%. Long-form paragraphs sit at this size on both desktop and mobile so the reading experience never shifts, only the measure does.</div>
+              <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D;">MONO KICKER 11 / SPACE MONO / 0.2EM TRACKING</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; margin-bottom: 28px;">III — BUTTONS &amp; STATES</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center;">
+              <span style="display: inline-flex; padding: 16px 34px; border: 1px solid #DEA15E; color: #DEA15E; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">Default</span>
+              <span style="display: inline-flex; padding: 16px 34px; border: 1px solid #EBC08C; background: #EBC08C; color: #121110; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">Hover</span>
+              <span style="display: inline-flex; padding: 16px 34px; border: 1px solid #A9743C; background: #A9743C; color: #121110; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">Pressed</span>
+              <span style="display: inline-flex; padding: 16px 34px; border: 1px solid rgba(140,135,125,0.4); color: #56524B; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">Disabled</span>
+              <span style="display: inline-flex; padding: 16px 34px; border: 1px solid #DEA15E; color: #DEA15E; outline: 2px solid #DEA15E; outline-offset: 4px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">Focus</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #8C877D; margin-bottom: 28px;">IV — GRAIN AT 100%</div>
+            <div data-two="1" style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px;">
+              <div style="position: relative; height: 260px; background: #121110; border: 1px solid rgba(222,161,94,0.18); overflow: hidden;">
+                <div style="position: absolute; inset: -30%; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E&quot;); opacity: 1; animation: grainShift 800ms steps(8) infinite;"></div>
+                <span style="position: absolute; left: 20px; bottom: 18px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #121110; background: #DEA15E; padding: 4px 8px;">GRAIN — 100% OPACITY</span>
+              </div>
+              <div style="position: relative; height: 260px; background: #121110; border: 1px solid rgba(222,161,94,0.18); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                <span style="font-family: var(--display, 'EB Garamond'), serif; font-size: 40px; color: #DEA15E; text-shadow: 0 0 24px rgba(222,161,94,0.18);">Halation</span>
+                <div style="position: absolute; inset: -30%; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E&quot;); mix-blend-mode: soft-light; opacity: 0.08; animation: grainShift 800ms steps(8) infinite;"></div>
+                <span style="position: absolute; left: 20px; bottom: 18px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8C877D;">AS APPLIED — 8% SOFT LIGHT</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+  </main>
+
+  <footer style="position: relative; overflow: hidden; padding: clamp(70px, 9vw, 120px) clamp(24px, 6vw, 96px) 0; background: #0E0D0C; border-top: 1px solid rgba(222,161,94,0.35);" data-pad="1">
+    <div data-two="1" style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: clamp(36px, 5vw, 72px); position: relative; z-index: 2;">
+      <div>
+        <img src="assets/Regent-Logo-Footer-Horz.svg" alt="Regent Media Group" style="height: 44px; width: auto; display: block;" />
+        <p style="margin: 26px 0 0; max-width: 34ch; font-size: 15px; line-height: 1.7; color: rgba(218,215,205,0.7);" data-comment-anchor="b1fad3404e-p">Design with a royal touch.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #DEA15E; margin-bottom: 6px;">PAGES</div>
+        <a href="#" onClick="{{ goHome }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C877D;" style-hover="color: #DEA15E;">HOME</a>
+        <a href="#" onClick="{{ goAbout }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C877D;" style-hover="color: #DEA15E;">ABOUT</a>
+        <a href="#" onClick="{{ goServices }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C877D;" style-hover="color: #DEA15E;">SERVICES</a>
+        <a href="#" onClick="{{ goContact }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C877D;" style-hover="color: #DEA15E;">CONTACT</a>
+        <a href="#" onClick="{{ goStyle }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #56524B;" style-hover="color: #DEA15E;">STYLE TILE</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #DEA15E; margin-bottom: 6px;">SERVICES</div>
+        <a href="#" onClick="{{ goServicesWeb }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C877D;" style-hover="color: #DEA15E;">WEB</a>
+        <a href="#" onClick="{{ goServicesPrint }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C877D;" style-hover="color: #DEA15E;">PRINT &amp; COLLATERAL</a>
+        <a href="#" onClick="{{ goServicesPresentation }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C877D;" style-hover="color: #DEA15E;">PRESENTATION</a>
+        <a href="#" onClick="{{ goServicesDigital }}" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C877D;" style-hover="color: #DEA15E;">DIGITAL</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #DEA15E; margin-bottom: 6px;">CONTACT</div>
+        <a href="mailto:hello@regentmediagroup.com" style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #8C877D;" style-hover="color: #DEA15E;">HELLO@REGENTMEDIAGROUP.COM</a>
+      </div>
+    </div>
+    <div style="position: relative; z-index: 2; margin-top: clamp(60px, 8vw, 100px); padding: 22px 0 26px; border-top: 1px solid rgba(140,135,125,0.18); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: #56524B;">
+      <span data-comment-anchor="ab95c7c758-span">© {{ year }} REGENT MEDIA GROUP, LLC. ALL RIGHTS RESERVED.</span>
+      <span>EST. 2014 · JACKSONVILLE, FLORIDA</span>
+    </div>
+    <div aria-hidden="true" style="position: absolute; left: 50%; bottom: -0.32em; transform: translateX(-50%); font-family: var(--display, 'EB Garamond'), serif; font-size: clamp(90px, 20vw, 290px); line-height: 0.8; letter-spacing: 0.02em; color: #DAD7CD; opacity: 0.035; white-space: nowrap; pointer-events: none; z-index: 1;">REGENT</div>
+  </footer>
+
+  <div ref="{{ vignetteRef }}" aria-hidden="true" style="position: fixed; inset: 0; z-index: 88; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 38%, rgba(0,0,0,0.5) 100%);"></div>
+  <div ref="{{ grainRef }}" aria-hidden="true" style="position: fixed; inset: -30%; z-index: 89; pointer-events: none; mix-blend-mode: soft-light; opacity: 0.08; will-change: transform; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E&quot;); animation: grainShift 900ms steps(8) infinite;"></div>
+  <div ref="{{ dustRef }}" aria-hidden="true" style="position: fixed; inset: -10%; z-index: 87; pointer-events: none; mix-blend-mode: overlay; opacity: 0.035; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='2'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23d)'/%3E%3C/svg%3E&quot;);"></div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;displayFont&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;EB Garamond&quot;,&quot;Bodoni Moda&quot;,&quot;Instrument Serif&quot;,&quot;Cormorant Garamond&quot;],&quot;default&quot;:&quot;Instrument Serif&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Voice&quot;,&quot;label&quot;:&quot;Display serif&quot;},&quot;projection&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Archival&quot;,&quot;Projected&quot;,&quot;Clean&quot;],&quot;default&quot;:&quot;Projected&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Atmosphere&quot;,&quot;label&quot;:&quot;Film treatment&quot;},&quot;openingSequence&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Atmosphere&quot;,&quot;label&quot;:&quot;Home projector sequence&quot;}}">
+const CHIPS = ["Website", "Hosting", "Pitch Deck", "Poster/Flyer", "Social Graphics", "Stationery", "Branding", "Other"];
+
+class Component extends DCLogic {
+  state = { page: "home", navOpen: false, sent: false, picked: [], extraSlots: [{ slotId: "client-logo-extra-1", img: "" }] };
+  _lastPage = "home";
+
+  constructor(props) {
+    super(props);
+    this.navRef = React.createRef();
+    this.grainRef = React.createRef();
+    this.discRef = React.createRef();
+    this.previewRef = React.createRef();
+    this.gridRef = React.createRef();
+    this.mainRef = React.createRef();
+    this.barTopRef = React.createRef();
+    this.barBotRef = React.createRef();
+    this.dustRef = React.createRef();
+    this.vignetteRef = React.createRef();
+    this.workRef = React.createRef();
+    this.cloudRef = React.createRef();
+    this.previewImgRef = React.createRef();
+    this._grainBase = 0.08;
+  }
+
+  componentDidMount() {
+    this.onScroll = () => {
+      const n = this.navRef.current;
+      if (n) {
+        const on = window.scrollY > 80;
+        n.style.background = on ? "rgba(18,17,16,0.72)" : "transparent";
+        n.style.backdropFilter = on ? "blur(14px)" : "none";
+        n.style.webkitBackdropFilter = on ? "blur(14px)" : "none";
+        n.style.borderBottomColor = on ? "rgba(222,161,94,0.35)" : "rgba(222,161,94,0)";
+        n.style.paddingTop = on ? "14px" : "20px";
+        n.style.paddingBottom = on ? "14px" : "20px";
+      }
+      if (window.scrollY > 40) {
+        [this.barTopRef.current, this.barBotRef.current].forEach((b) => { if (b) b.style.display = "none"; });
+      }
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+    this.onScroll();
+    this.wire();
+    if (this.mainRef.current) {
+      this.mo = new MutationObserver(() => { this.wire(); });
+      this.mo.observe(this.mainRef.current, { childList: true, subtree: true });
+    }
+  }
+
+  wire = () => {
+    if (this._wireQueued) return;
+    this._wireQueued = true;
+    const run = () => { this.setupObserver(); this.afterRender(); };
+    requestAnimationFrame(() => { this._wireQueued = false; run(); });
+    [60, 200, 500, 900].forEach((t) => setTimeout(run, t));
+  };
+
+  resetScroll = () => {
+    const id = (this._navId = (this._navId || 0) + 1);
+    const hit = () => {
+      if (this._navId !== id) return;
+      if (this._pendingAnchor) return;
+      const html = document.documentElement;
+      const prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      html.style.scrollBehavior = prev;
+    };
+    hit();
+    requestAnimationFrame(hit);
+    [0, 60, 160, 320, 600, 900, 1200].forEach((t) => setTimeout(hit, t));
+  };
+
+  componentDidUpdate() {
+    if (this._lastPage !== this.state.page) {
+      this._lastPage = this.state.page;
+      this.resetScroll();
+      if (this.onScroll) this.onScroll();
+    }
+    this.wire();
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this.onScroll);
+    if (this.io) this.io.disconnect();
+    if (this.mo) this.mo.disconnect();
+  }
+
+  setupObserver() {
+    if (this.io) this.io.disconnect();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const root = this.mainRef.current;
+    if (!root) return;
+    const lines = root.querySelectorAll("[data-line]");
+    lines.forEach((el, i) => {
+      if (reduce) { el.style.transform = "none"; return; }
+      el.style.transitionDelay = (140 + i * 110) + "ms";
+      requestAnimationFrame(() => { el.style.transform = "translateY(0)"; });
+    });
+    if (reduce) {
+      root.querySelectorAll("[data-reveal]").forEach((el) => { el.style.opacity = "1"; el.style.transform = "none"; el.style.filter = "none"; });
+      root.querySelectorAll("[data-rule]").forEach((el) => { el.style.transform = "scaleX(1)"; });
+      return;
+    }
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const el = e.target;
+        const kind = el.getAttribute("data-reveal");
+        const sibs = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.hasAttribute("data-reveal")) : [el];
+        const delay = Math.min(sibs.indexOf(el), 6) * 80;
+        el.style.transitionDelay = delay + "ms";
+        if (kind === "rule") {
+          el.querySelectorAll("[data-rule]").forEach((r, i) => { r.style.transitionDelay = (i * 60) + "ms"; r.style.transform = "scaleX(1)"; });
+        } else {
+          el.style.opacity = "1";
+          el.style.transform = "none";
+          if (kind === "img") el.style.filter = "brightness(1) contrast(1)";
+        }
+        this.io.unobserve(el);
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    root.querySelectorAll("[data-reveal]").forEach((el) => this.io.observe(el));
+  }
+
+  applyTheme() {
+    const font = this.props.displayFont || "EB Garamond";
+    document.documentElement.style.setProperty("--display", "'" + font + "'");
+    const mode = this.props.projection || "Projected";
+    const cfg = {
+      Archival: { grain: 0.16, dust: 0.08, vignette: 0.62, blend: "soft-light" },
+      Projected: { grain: 0.08, dust: 0.035, vignette: 0.5, blend: "soft-light" },
+      Clean: { grain: 0.02, dust: 0.0, vignette: 0.3, blend: "overlay" }
+    }[mode];
+    this._grainBase = cfg.grain;
+    const g = this.grainRef.current;
+    if (g) { g.style.opacity = String(cfg.grain); g.style.mixBlendMode = cfg.blend; }
+    const d = this.dustRef.current;
+    if (d) d.style.opacity = String(cfg.dust);
+    const v = this.vignetteRef.current;
+    if (v) v.style.background = "radial-gradient(ellipse at center, rgba(0,0,0,0) 38%, rgba(0,0,0," + cfg.vignette + ") 100%)";
+  }
+
+  afterRender() {
+    this.applyTheme();
+    document.querySelectorAll("img[data-src]").forEach((im) => {
+      const want = im.getAttribute("data-src");
+      if (want && want.indexOf("{{") === -1 && im.getAttribute("src") !== want) im.setAttribute("src", want);
+    });
+    document.querySelectorAll("img[data-raw]").forEach((im) => {
+      const raw = im.getAttribute("data-raw") === "true";
+      im.dataset.noinvert = raw ? "1" : "";
+      if (raw) { im.style.filter = "brightness(0.5)"; im.style.padding = "0"; im.style.objectFit = "cover"; }
+      else if (im.hasAttribute("data-tileimg")) { im.style.padding = "0"; im.style.objectFit = "cover"; im.style.filter = "invert(1) grayscale(1) brightness(0.5)"; }
+    });
+    document.querySelectorAll("img[data-tt]").forEach((im) => {
+      const on = (im.getAttribute("data-tt") || "").indexOf("jesus") > -1;
+      im.style.display = on ? "block" : "none";
+      const lbl = im.parentElement && im.parentElement.querySelector("[data-ttlabel]");
+      if (lbl) lbl.style.display = on ? "none" : "inline";
+    });
+    const root = this.mainRef.current;
+    if (!root) return;
+    if (this.props.openingSequence === false) {
+      [this.barTopRef.current, this.barBotRef.current].forEach((b) => { if (b) b.style.display = "none"; });
+      root.querySelectorAll("[data-screen-label='Home — Hero'] *").forEach((el) => {
+        if (el.style.animation || el.getAttribute("style") && el.getAttribute("style").indexOf("animation") > -1) {
+          el.style.animation = "none";
+          el.style.opacity = "1";
+          el.style.transform = "none";
+          if (el.tagName.toLowerCase() === "path") el.style.fillOpacity = "1";
+        }
+      });
+    }
+    root.querySelectorAll("[data-swatch]").forEach((el) => { el.style.background = el.getAttribute("data-hex"); });
+    root.querySelectorAll("[data-chip]").forEach((el) => {
+      const on = el.getAttribute("data-on") === "true";
+      el.style.background = on ? "#DEA15E" : "transparent";
+      el.style.color = on ? "#121110" : "#DEA15E";
+    });
+    const grid = this.gridRef.current;
+    if (grid) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const sig = this.state.filter + ":" + grid.children.length;
+      const fresh = this._gridSig !== sig;
+      this._gridSig = sig;
+      Array.from(grid.children).forEach((tile, i) => {
+        const img = tile.querySelector("[data-tileimg]");
+        if (img) img.style.height = tile.getAttribute("data-h") + "px";
+        const logoWrap = tile.querySelector("[data-tilelogo]");
+        if (logoWrap) logoWrap.style.height = tile.getAttribute("data-h") + "px";
+        if (!reduce && fresh) {
+          tile.style.animation = "none";
+          void tile.offsetWidth;
+          tile.style.animation = "softIn 620ms cubic-bezier(0.16,1,0.3,1) " + (i * 70) + "ms both";
+        }
+        if (!tile.dataset.bound) {
+          tile.dataset.bound = "1";
+          tile.addEventListener("mouseenter", () => {
+            if (img) img.style.filter = img.dataset.noinvert ? "brightness(1) saturate(1.05)" : "invert(1) grayscale(1) brightness(1.05) contrast(1.1)";
+          });
+          tile.addEventListener("mouseleave", () => {
+            if (img) img.style.filter = img.dataset.noinvert ? "brightness(0.5)" : "invert(1) grayscale(1) brightness(0.5)";
+          });
+        }
+      });
+    }
+    const submit = root.querySelector("[data-submit]");
+    if (submit && !submit.dataset.bound) {
+      submit.dataset.bound = "1";
+      const crown = submit.querySelector("[data-subcrown]");
+      submit.addEventListener("mouseenter", () => { if (crown) { crown.style.width = "18px"; crown.style.opacity = "1"; } });
+      submit.addEventListener("mouseleave", () => { if (crown) { crown.style.width = "0"; crown.style.opacity = "0"; } });
+    }
+    root.querySelectorAll("[data-flip]").forEach((el) => {
+      const text = el.getAttribute("data-flip") || "";
+      if (!text || el.dataset.built === text) return;
+      el.dataset.built = text;
+      el.textContent = "";
+      el.style.display = "inline-flex";
+      el.style.lineHeight = "1";
+      const inners = [];
+      Array.from(text).forEach((ch, i) => {
+        const wrap = document.createElement("span");
+        wrap.style.cssText = "display:inline-block;overflow:hidden;";
+        const inner = document.createElement("span");
+        inner.style.cssText = "display:block;transition:transform 460ms cubic-bezier(0.16,1,0.3,1);transition-delay:" + (i * 24) + "ms;";
+        const top = document.createElement("span");
+        top.textContent = ch === " " ? "\u00A0" : ch;
+        top.style.cssText = "display:block;padding-bottom:0.16em;";
+        const bot = document.createElement("span");
+        bot.textContent = ch === " " ? "\u00A0" : ch;
+        bot.style.cssText = "display:block;padding-bottom:0.16em;color:#DEA15E;text-shadow:0 0 24px rgba(222,161,94,0.25);";
+        inner.appendChild(top);
+        inner.appendChild(bot);
+        wrap.appendChild(inner);
+        el.appendChild(wrap);
+        inners.push({ wrap: wrap, inner: inner });
+      });
+      requestAnimationFrame(() => {
+        inners.forEach((o) => { o.wrap.style.height = (o.inner.offsetHeight / 2) + "px"; });
+      });
+      const row = el.closest("[data-fliprow]");
+      if (row && !row.dataset.flipbound) {
+        row.dataset.flipbound = "1";
+        const move = (up) => {
+          row.querySelectorAll("[data-flip] > span > span").forEach((inner) => {
+            inner.style.transform = up ? "translateY(-50%)" : "none";
+          });
+        };
+        row.addEventListener("mouseenter", () => move(true));
+        row.addEventListener("mouseleave", () => move(false));
+        row.addEventListener("focus", () => move(true));
+        row.addEventListener("blur", () => move(false));
+      }
+    });
+
+    document.querySelectorAll("[data-arch]").forEach((wrap) => {
+      if (wrap.dataset.archBound) return;
+      wrap.dataset.archBound = "1";
+      const slot = wrap.querySelector("image-slot");
+      if (!slot) return;
+      wrap.addEventListener("mouseenter", () => { slot.style.filter = "grayscale(0)"; });
+      wrap.addEventListener("mouseleave", () => { slot.style.filter = "grayscale(1)"; });
+    });
+
+    const cloud = this.cloudRef.current;
+    if (cloud) {
+      cloud.querySelectorAll("[data-logotile]").forEach((tile) => {
+        const slot = tile.querySelector("image-slot");
+        if (!slot || slot.dataset.logoBound) return;
+        slot.dataset.logoBound = "1";
+        const applyLook = () => {
+          slot.style.filter = "brightness(0.72)";
+          slot.style.opacity = "0.8";
+          slot.style.transition = "filter 460ms ease, opacity 460ms ease, transform 460ms cubic-bezier(0.16,1,0.3,1)";
+          tile.addEventListener("mouseenter", () => { slot.style.filter = "brightness(1)"; slot.style.opacity = "1"; slot.style.transform = "scale(1.06)"; });
+          tile.addEventListener("mouseleave", () => { slot.style.filter = "brightness(0.72)"; slot.style.opacity = "0.8"; slot.style.transform = "none"; });
+        };
+        const growIfLast = () => {
+          if (tile.getAttribute("data-logoextra") !== "true") return;
+          const isLast = this.state.extraSlots.length && this.state.extraSlots[this.state.extraSlots.length - 1].slotId === slot.id;
+          if (!isLast) return;
+          const n = this.state.extraSlots.length + 1;
+          this.setState((s) => (s.extraSlots.some((x) => x.slotId === "client-logo-extra-" + n) ? null : { extraSlots: s.extraSlots.concat([{ slotId: "client-logo-extra-" + n, img: "" }]) }));
+        };
+        const onFilled = () => {
+          if (!slot.dataset.looked) { slot.dataset.looked = "1"; applyLook(); }
+          growIfLast();
+        };
+        if (slot.hasAttribute("data-filled")) onFilled();
+        const mo = new MutationObserver(() => { if (slot.hasAttribute("data-filled")) onFilled(); });
+        mo.observe(slot, { attributes: true, attributeFilter: ["data-filled"] });
+        let tries = 0;
+        const poll = setInterval(() => {
+          tries++;
+          if (slot.hasAttribute("data-filled")) onFilled();
+          if (tries > 24) clearInterval(poll);
+        }, 150);
+      });
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const tiles = Array.from(cloud.querySelectorAll("[data-logoreveal]"));
+      if (reduce) {
+        tiles.forEach((t) => { t.style.opacity = "1"; t.style.filter = "none"; t.style.transform = "none"; });
+      } else if (!this._logoIo) {
+        this._logoIo = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const i = tiles.indexOf(e.target);
+            e.target.style.transitionDelay = Math.min(i, 11) * 90 + "ms";
+            e.target.style.opacity = "1";
+            e.target.style.filter = "blur(0px)";
+            e.target.style.transform = "none";
+            this._logoIo.unobserve(e.target);
+          });
+        }, { threshold: 0.2 });
+        tiles.forEach((t) => this._logoIo.observe(t));
+      }
+    }
+
+    const wl = this.workRef.current;
+    if (wl && !wl.dataset.bound) {
+      wl.dataset.bound = "1";
+      wl.addEventListener("mousemove", (e) => {
+        const p = this.previewRef.current;
+        const im = this.previewImgRef.current || (this.previewRef.current && this.previewRef.current.querySelector("img"));
+        const row = e.target.closest("[data-img]");
+        if (!p) return;
+        if (!row) { this.previewOff(); return; }
+        const src = row.getAttribute("data-img");
+        if (im && im.getAttribute("src") !== src) im.setAttribute("src", src);
+        if (im) {
+          const raw = row.getAttribute("data-raw") === "true";
+          im.style.filter = raw ? "brightness(0.9)" : "invert(1) grayscale(1) contrast(1.1)";
+          im.style.objectFit = raw ? "cover" : "contain";
+          p.style.padding = raw ? "0" : "34px";
+          p.style.height = raw ? "380px" : "280px";
+          p.style.width = raw ? "268px" : "280px";
+        }
+        p.style.left = e.clientX + "px";
+        p.style.top = e.clientY + "px";
+        p.style.opacity = "1";
+        p.style.transform = "translate(-50%, -50%) scale(1)";
+      });
+      wl.querySelectorAll("[data-workrow]").forEach((row) => {
+        const num = row.querySelector("[data-worknum]");
+        const meta = row.querySelector("[data-workmeta]");
+        row.addEventListener("mouseenter", () => {
+          row.style.color = "#DEA15E";
+          row.style.paddingLeft = "22px";
+          if (num) num.style.color = "#DEA15E";
+          if (meta) meta.style.color = "#8C877D";
+        });
+        row.addEventListener("mouseleave", () => {
+          row.style.color = "#DAD7CD";
+          row.style.paddingLeft = "0px";
+          if (num) num.style.color = "#8C877D";
+          if (meta) meta.style.color = "#56524B";
+        });
+      });
+    }
+  }
+
+  previewOff = () => {
+    const p = this.previewRef.current;
+    if (p) { p.style.opacity = "0"; p.style.transform = "translate(-50%, -50%) scale(0.94)"; }
+  };
+
+  go = (page) => (e) => {
+    if (e) e.preventDefault();
+    this.resetScroll();
+    this.setState({ page, navOpen: false });
+  };
+
+  goServicesTo = (anchorId) => (e) => {
+    if (e) e.preventDefault();
+    this._navId = (this._navId || 0) + 1;
+    this._pendingAnchor = anchorId;
+    this.setState({ page: "services", navOpen: false }, () => {
+      const attempt = (n) => {
+        if (this._pendingAnchor !== anchorId) return;
+        const el = document.getElementById(anchorId);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          const target = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop || 0) + rect.top - 96);
+          const html = document.documentElement;
+          const prev = html.style.scrollBehavior;
+          html.style.scrollBehavior = "auto";
+          window.scrollTo(0, target);
+          if (document.scrollingElement) document.scrollingElement.scrollTop = target;
+          document.body.scrollTop = target;
+          html.style.scrollBehavior = prev;
+        }
+        if (n < 18) setTimeout(() => attempt(n + 1), 100);
+        else this._pendingAnchor = null;
+      };
+      requestAnimationFrame(() => attempt(0));
+    });
+  };
+
+  renderVals() {
+    const st = this.state;
+    return {
+      navRef: this.navRef, grainRef: this.grainRef, discRef: this.discRef, previewRef: this.previewRef,
+      gridRef: this.gridRef, mainRef: this.mainRef, barTopRef: this.barTopRef, barBotRef: this.barBotRef,
+      isHome: st.page === "home", isAbout: st.page === "about", isServices: st.page === "services",
+      isContact: st.page === "contact", isStyle: st.page === "style",
+      goHome: this.go("home"), goAbout: this.go("about"), goServices: this.go("services"),
+      goContact: this.go("contact"), goStyle: this.go("style"),
+      goServicesWeb: this.goServicesTo("services-web"),
+      goServicesPrint: this.goServicesTo("services-print"),
+      goServicesPresentation: this.goServicesTo("services-presentation"),
+      goServicesDigital: this.goServicesTo("services-digital"),
+      year: String(new Date().getFullYear()),
+      navOpen: st.navOpen,
+      toggleNav: () => this.setState({ navOpen: !st.navOpen }),
+      workRef: this.workRef,
+      cloudRef: this.cloudRef,
+      previewImgRef: this.previewImgRef,
+      previewOff: this.previewOff,
+      logoTiles: [
+        { name: "AWE", img: "assets/clients/awe-white.svg", slotId: "client-logo-awe" },
+        { name: "SAJE", img: "assets/clients/saje-white.svg", slotId: "client-logo-saje" },
+        { name: "Paulist", img: "assets/clients/paulist-white.svg", slotId: "client-logo-paulist" },
+        { name: "Spirit Filled Hearts", img: "assets/clients/spiritfilledhearts-white.png", slotId: "client-logo-sfh" },
+        { name: "Pauline", img: "assets/clients/pauline-white.svg", slotId: "client-logo-pauline" },
+        { name: "Schulte Family Dentistry", img: "assets/clients/schulte-white.svg", slotId: "client-logo-schulte" },
+        { name: "St. Joseph Catholic School", img: "assets/clients/saintjosephschool-white.svg", slotId: "client-logo-sjs" },
+        { name: "QR Sensei", img: "assets/clients/qrsensei.svg", slotId: "client-logo-qrsensei" },
+        { name: "Ember TV", img: "assets/clients/embertv-white.svg", slotId: "client-logo-embertv" }
+      ].map((c) => Object.assign({}, c, { placeholder: c.name + " logo", extra: "false" }))
+        .concat(st.extraSlots.map((c) => ({ img: c.img || "", slotId: c.slotId, placeholder: "Add client logo", extra: "true" }))),
+      disciplines: [
+        { name: "Brand Identity", num: "01", img: "assets/clients/thomisticum.png", onClick: this.goServicesTo("services-digital") },
+        { name: "Website Design", num: "02", img: "assets/clients/gocomputek.png", onClick: this.goServicesTo("services-web") },
+        { name: "Key Art & Posters", num: "03", img: "assets/work/jesus-thirsts-keyart.png", onClick: this.goServicesTo("services-print") },
+        { name: "Print & Collateral", num: "04", img: "assets/clients/ffc.png", onClick: this.goServicesTo("services-print") },
+        { name: "Pitch Decks", num: "05", img: "assets/clients/schulte.png", onClick: this.goServicesTo("services-presentation") },
+        { name: "Social Graphics", num: "06", img: "assets/clients/awe.png", onClick: this.goServicesTo("services-digital") }
+      ],
+      services: [
+        { num: "I", title: "Web", anchorId: "services-web", items: [
+          { label: "SITES", name: "Website Design", desc: "Editorial, typography-led sites built around the client's own material — not a theme with the logo swapped.", deliverables: ["Sitemap", "Wireframes", "Full design", "Responsive states"] },
+          { label: "BUILD", name: "Development", desc: "Hand-built front ends with a content system the parish secretary or the producer can actually use.", deliverables: ["Front-end build", "CMS setup", "Accessibility pass"] },
+          { label: "CARE", name: "Hosting & Maintenance", desc: "Managed hosting, backups, updates and small edits on a standing monthly arrangement.", deliverables: ["Managed hosting", "Backups", "Monthly edits", "Uptime monitoring"] }
+        ]},
+        { num: "II", title: "Print & Collateral", anchorId: "services-print", items: [
+          { label: "LARGE FORMAT", name: "Posters & Flyers", desc: "One-sheets, event bills and campaign posters — set for the press, proofed for the wall.", deliverables: ["Key art", "Print-ready files", "Press check"] },
+          { label: "STATIONERY", name: "Cards & Stationery", desc: "Business cards, letterhead and envelopes with paper and finishing specified alongside the design.", deliverables: ["Business cards", "Letterhead", "Paper + finishing spec"] }
+        ]},
+        { num: "III", title: "Presentation", anchorId: "services-presentation", items: [
+          { label: "DECKS", name: "Pitch Decks", desc: "Investor, festival and capital campaign decks — narrative structure first, then the slides.", deliverables: ["Narrative outline", "Master template", "Full deck design"] }
+        ]},
+        { num: "IV", title: "Digital", anchorId: "services-digital", items: [
+          { label: "SOCIAL", name: "Social Graphics", desc: "Templated systems for feeds and stories that hold the brand together between big moments.", deliverables: ["Template set", "Motion variants", "Usage guide"] },
+          { label: "ASSETS", name: "Brand Assets", desc: "Logo suites, type and color systems, and the guidelines that keep them intact after handoff.", deliverables: ["Logo suite", "Type + color system", "Brand guide"] }
+        ]}
+      ],
+      process: [
+        { num: "I", title: "Conversation", desc: "We learn the project, the audience and the constraints before a single mark is made." },
+        { num: "II", title: "Direction", desc: "Two or three distinct routes, each argued for — you choose the one that is true." },
+        { num: "III", title: "Craft", desc: "The chosen route is drawn out across every surface the project will actually live on." },
+        { num: "IV", title: "Delivery", desc: "Files, specs and guidance handed over — and a standing invitation to come back." }
+      ],
+      chips: CHIPS.map((c) => ({
+        label: c, on: st.picked.indexOf(c) > -1,
+        onClick: () => this.setState((s) => ({ picked: s.picked.indexOf(c) > -1 ? s.picked.filter((x) => x !== c) : s.picked.concat([c]) }))
+      })),
+      sent: st.sent, notSent: !st.sent,
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      resetForm: () => this.setState({ sent: false, picked: [] }),
+      palette: [
+        { token: "--black", hex: "#121110", use: "Page base" },
+        { token: "--ink", hex: "#231F20", use: "Brand black" },
+        { token: "--surface", hex: "#1B1917", use: "Cards, panels" },
+        { token: "--gold", hex: "#DEA15E", use: "Primary accent" },
+        { token: "--gold-light", hex: "#EBC08C", use: "Hover / active" },
+        { token: "--gold-deep", hex: "#A9743C", use: "Pressed, gradients" },
+        { token: "--bone", hex: "#DAD7CD", use: "Body + headlines" },
+        { token: "--bone-muted", hex: "#8C877D", use: "Captions, labels" }
+      ]
+    };
+  }
+}
+
+</script>
+</body>
+</html>
